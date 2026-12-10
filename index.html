@@ -234,6 +234,10 @@
             margin-bottom: 36px;
         }
 
+        .project-card + .project-card {
+            margin-top: 12px;
+        }
+
         .section-label {
             font-family: 'DM Mono', monospace;
             font-size: 0.7rem;
@@ -476,10 +480,17 @@
 
         <div class="project-section">
             <p class="section-label">Writing</p>
+            <a href="thats-not-my-task.html" class="project-card" style="text-decoration: none; color: inherit;">
+                <div class="project-info">
+                    <h2 class="project-name">"That's Not My Task": Why the Hugging Face Incident Changed My Mind</h2>
+                    <p class="project-tagline">Because of the OpenAI-Hugging Face incident, I realized that "being made of us" isn't enough.</p>
+                </div>
+                <span class="project-link">Read ↗</span>
+            </a>
             <a href="ant-analogy.html" class="project-card" style="text-decoration: none; color: inherit;">
                 <div class="project-info">
                     <h2 class="project-name">The Ant Analogy Fails Because AI Is Made of Us</h2>
-                    <p class="project-tagline">A layman's case for why the dominant framework for AI existential risk has a structural flaw.</p>
+                    <p class="project-tagline">A layman's case for why the most common argument about AI existential risk has a basic flaw.</p>
                 </div>
                 <span class="project-link">Read ↗</span>
             </a>

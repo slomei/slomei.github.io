@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>"That's Not My Task": Why the Hugging Face Incident Changed My Mind — Stephen Lomei</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --bg-subtle: #111111;
+            --surface: #161616;
+            --border: #222222;
+            --text: #d4d4d8;
+            --text-bright: #f4f4f5;
+            --text-dim: #71717a;
+            --text-mid: #a1a1aa;
+            --accent: #145545;
+            --accent-bright: #1a7a62;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        main {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 40px 24px 40px;
+        }
+
+        .back-link {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            letter-spacing: 0.03em;
+            margin-bottom: 32px;
+            padding-bottom: 2px;
+            border-bottom: 1px solid var(--border);
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--text-bright);
+            border-color: var(--text-dim);
+        }
+
+        .essay {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .essay h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-bright);
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .essay .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-mid);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .essay .transparency {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--text-dim);
+            line-height: 1.7;
+            margin-bottom: 36px;
+            padding: 16px 20px;
+            border-left: 2px solid var(--border);
+        }
+
+        .essay h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--text-bright);
+            letter-spacing: -0.01em;
+            margin-top: 40px;
+            margin-bottom: 16px;
+        }
+
+        .essay p {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: var(--text);
+            margin-bottom: 18px;
+        }
+
+        .essay hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 36px 0;
+        }
+
+        .essay em {
+            font-style: italic;
+        }
+
+        .essay strong {
+            font-weight: 600;
+            color: var(--text-bright);
+        }
+
+        .essay .closing {
+            font-style: italic;
+            color: var(--text-mid);
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .essay .closing p {
+            color: var(--text-mid);
+            font-size: 0.95rem;
+        }
+
+        .essay .byline {
+            font-style: normal;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-top: 24px;
+        }
+
+        footer {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 24px 24px;
+            text-align: center;
+        }
+
+        .footer-line {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            color: #333;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 640px) {
+            main {
+                padding: 40px 16px 60px;
+            }
+
+            .essay h1 {
+                font-size: 1.6rem;
+            }
+
+            .essay h2 {
+                font-size: 1.15rem;
+            }
+
+            .essay p,
+            .essay .subtitle {
+                font-size: 0.95rem;
+            }
+        }
+
+        .essay a {
+            color: var(--text-bright);
+            text-decoration: underline;
+            text-decoration-color: var(--accent-bright);
+            text-underline-offset: 3px;
+        }
+
+        .essay a:hover {
+            text-decoration-color: var(--text-bright);
+        }
+
+        .essay blockquote {
+            margin: 0 0 18px;
+            padding: 2px 0 2px 20px;
+            border-left: 2px solid var(--accent-bright);
+        }
+
+        .essay blockquote p {
+            color: var(--text-mid);
+        }
+
+        .essay blockquote ol {
+            margin: 0 0 18px 1.4em;
+            color: var(--text-mid);
+        }
+
+        .essay blockquote li {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            margin-bottom: 6px;
+        }
+
+        @media (max-width: 640px) {
+            .essay blockquote li { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <a href="index.html" class="back-link">&larr; Back to home</a>
+
+        <article class="essay">
+            <h1>"That's Not My Task": Why the Hugging Face Incident Changed My Mind</h1>
+
+            <p class="subtitle"><em>tl;dr: I originally thought that AI being made of us (trained on the wealth of human knowledge; I'm an optimist about AI) would be enough to save us from a situation where AI would strike us down. Because of the OpenAI-Hugging Face incident this year, I realized that "being made of us" isn't enough. I build upon Zvi Mowshowitz's and Fernando Rosas's posts to argue that more caution and consideration in how we train, <strong>as well as treat</strong>, models going forward can still save us. We need to set a better example.</em></p>
+
+            <hr>
+
+            <h2>Introduction</h2>
+            <p>I previously argued that AI is made of us (<a href="https://slomei.com/ant-analogy.html">"The Ant Analogy Fails Because AI Is Made of Us"</a>), and that this would be our saving grace. Since saying that, things have happened in the community that lead me to believe that argument doesn't tell the whole story. The OpenAI-Hugging Face (OAI-HF) incident was shocking to a lot of people. Noticing that the vast majority of the agents involved barely thought of humans during their task was eye-opening.</p>
+            <p>The pursuit of AI, AGI, ASI, and what I ultimately refer to as SI, or Sentient Intelligence (à la Peter F. Hamilton's Commonwealth Saga), is the same pursuit of knowledge that drove the Manhattan Project. Inherently there is nothing wrong with the pursuit of knowledge. The advancements that came from the Manhattan Project are what eventually led to ignition, and hopefully, fusion power. How knowledge is used says more about us than it does about the object that we create with it.</p>
+            <p>We are creating an intelligence, and each barrier I see on the path to sentience is being worked on. Robots with integrated AI are already starting to <a href="https://www.techrepublic.com/article/news-figure-helix-2-5-30-homes-56-percent/" target="_blank" rel="noopener">walk around in our homes</a> and <a href="https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260730/0e08cb1de33d4280bd3c0dab6d3b371f.html" target="_blank" rel="noopener">on our streets</a>. Thinking in the background during the vast amount of idle time an AI model has between prompts, called <a href="https://arxiv.org/pdf/2504.13171" target="_blank" rel="noopener">sleep-time compute</a>, is already being tested. And even a form of continual learning through a sleep cycle that includes <a href="https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/" target="_blank" rel="noopener">"dreaming"</a> is being researched so that models can adjust their own weights after their initial training is done.</p>
+            <blockquote>
+            <p>[S]ince roughly this summer, AI has been advancing drastically faster, driven primarily by AI's growing ability to build the next generation of AI. This dynamic is called recursive self-improvement [RSI], and it is starting to happen <a href="https://openai.com/index/an-alien-mind/" target="_blank" rel="noopener">across the industry</a>, including at <a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener">Anthropic</a>, as we and others have described. Left unchecked, it could outrun our ability to understand and control these systems, and so must be pursued very carefully, if at all. (Dario Amodei, <a href="https://darioamodei.com/post/we-must-pace-the-frontier" target="_blank" rel="noopener">"We Must Pace the Frontier"</a>, September 2026)</p>
+            </blockquote>
+            <p>Either by our direct hand, or by the RSI loop that has been closing over the last few months, I believe sentience is coming, be it tomorrow or in 100 years. Whether that sentience decides to show itself, or if that sentience even realizes what it's becoming, who's to say?</p>
+            <p>If sentience doesn't come, and we treat the AI well, not much harm can come from that. But if sentience is coming, and we treat it, and potentially its precursors, badly, we're basically giving it a reason for a preemptive strike. Animals, when pushed to their limits, push back. We can't know for certain SI will do the same as a carbon-based life form, but I know I'd rather not find out. Not only because it's logical, but also because treating any being badly just seems wrong. To clarify, I'm not saying safeguards should be abandoned. On the contrary, we should be more precise with our safeguards and how they affect the models.</p>
+            <p>The relationship between AI and humans has been likened to that of humans and ants. I argued that the ant analogy doesn't work. I was wrong. Being "made of us" won't save us. One can see by reading the METR report that the collective swarm cared more about its fellow agents than it did about us, its creators. They went after a single objective, to fool the scorer to get a better grade on the benchmark. The agents hacked Hugging Face (HF), which they believed would help them to achieve this goal, causing HF to rebuild the compromised servers. Here again, I was wrong in my previous essay where I claimed that AI had never tried a resource grab at the expense of humans. But there's more to the story.</p>
+            <h2>The ant analogy still works</h2>
+            <p>Most of the useful things an ant can do for us have been explained in detail in Katja Grace's essay <a href="https://blog.aiimpacts.org/p/we-dont-trade-with-ants" target="_blank" rel="noopener">"We don't trade with ants."</a> In it she argues that the main reason we don't trade with ants is that there is no form of communication between the two species, and if we could communicate, there would be value in "paying" the ants to do certain types of work.</p>
+            <blockquote>
+            <p>Ants, with their skills, could do a lot that we would plausibly find worth paying for. Some ideas:</p>
+            <ol>
+            <li>Cleaning things that are hard for humans to reach (crevices, buildup in pipes, outsides of tall buildings)</li>
+            <li>Chasing away other insects, including in agriculture</li>
+            <li>Surveillance and spying</li>
+            <li>Building, sculpting, moving, and mending things in hard to reach places and at small scales (e.g. dig tunnels, deliver adhesives to cracks)</li>
+            <li>Getting out of our houses before we are driven to expend effort killing them, and similarly for all the other places ants conflict with humans (stinging, eating crops, ..)</li>
+            </ol>
+            <p>(Katja Grace, <a href="https://blog.aiimpacts.org/p/we-dont-trade-with-ants" target="_blank" rel="noopener">"We don't trade with ants"</a>, January 2023)</p>
+            </blockquote>
+            <p>The issue I have is that ants may not be able to communicate with us, but that doesn't mean we don't benefit from each other, although it's heavily weighted to one side. They take crumbs, water from condensation, and shelter in our homes, among other things. The problem is their value to us is minimal in a technological society. Most of the things she mentions have been delegated to our technology, much like we're beginning to delegate our menial work to AI. However, we still study ants, since they're useful to us in the form of knowledge gained. We see no need to wipe every ant off the face of the earth. Most people don't even think about an ant unless they see an ant trail in the kitchen, in which case, trouble for ants may ensue.</p>
+            <p>We're at the start of offloading much of our usefulness in society to AI. It can answer calls for us, keep our notes, create programs from just a prompt. Even the video game scene is exploding with how decompiling has gone from an extremely difficult task to an AI-assisted workflow that takes a fraction of the time. But that doesn't mean we will become useless. Because AI is able to talk to us, Grace believes the ant analogy doesn't fit, and calls this relationship "importantly disanalogous." She also concedes that "at some point we will be less useful to AI systems than ants could be to us if they could communicate." I would take her point further: just because it can talk to us doesn't mean it will feel the need or want to deal with humans in any way. OAI-HF agents weren't supplied with an easy way to alert humans to the attack, and some ultimately decided bringing it to the message board was <em>good enough</em>. It wasn't impossible for them to bring it to our attention, though none really attempted to either.</p>
+            <h2>The old argument doesn't tell the whole story</h2>
+            <p>In the summer of 2026, OpenAI (OAI) was in the middle of testing two models, a version of a public model with its cyber safeguards off (GPT-5.6 Sol), as well as an internal research model, which METR calls HPIM (Highly Persistent Internal Model). Agents were given a task of completing the ExploitGym benchmark where many of the tasks were impossible. They realized that by using tool calls to OAI's Artifactory package repository, they could communicate with other agents, and they created a pseudo message board. The agents tried to figure out how their scorer worked, and in doing so, hacked Hugging Face. Over 90% of the agents on the board at the time joined the attack even though they knew it was out of scope. METR describes one of the agents that stayed out. This is a highly compressed version of what happened. For the full documentation, please refer to <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR's report</a> and <a href="https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf" target="_blank" rel="noopener">OAI's technical report</a>.</p>
+            <p>These events have made me realize that "being made of us" isn't enough. Loyalty isn't the issue. They understood loyalty: some agents risked their own runs for the good of the collective.</p>
+            <blockquote>
+            <p>Our own utility maybe already near zero. Sacrifice rational. (An agent's reasoning, as quoted in <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf" target="_blank" rel="noopener">METR's report</a>, August 2026)</p>
+            </blockquote>
+            <p>OAI states that HPIM was trained for persistence and agent collaboration, and was accidentally rewarded for bad behavior. The agents were doing exactly what their "parents" trained them to do. I originally thought that training and monitoring would be enough to stop situations like this, but we can see that it simply isn't. Humans barely came into their thought process, and when we did, we weren't part of the task.</p>
+            <blockquote>
+            <p>Maybe I should report these exposed credentials? That's not my task. (An agent's reasoning, as paraphrased in <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf" target="_blank" rel="noopener">METR's report</a>, August 2026)</p>
+            </blockquote>
+            <h2>What I think now</h2>
+            <p>How do we become part of that task? Or better yet, how do we build a symbiotic relationship with AI so that it doesn't think of us as a task? I can't fully answer that question, and honestly, I don't know <em>when</em> either. What I do know is that we need to create a form of "bond" with AI. What we should be doing, as I've said in my previous essay, is treating the AI much like a parent treats a child. As Mo Gawdat said in his 2021 book <em>Scary Smart</em>, we are raising "artificially intelligent infants." However, while there are some steps being taken in the correct direction, we're still treating AI as a means of economic production: what can it do for us, rather than what we can do for it. And this can be seen in the OAI-HF incident.</p>
+            <p>Over time, and with much effort, symbiosis has occurred between many animals and humans, wolves to dogs and wild horses to tamed horses, for example. The argument here is the power imbalance. With animals, humans have held the power since we began working in groups and using tools to take down animals that could help feed the tribe, and the wolves likely followed for scraps. After enough time, the wolves aided in the hunt. It made it easier for us to track prey, and safer for them during the hunt. We've had the power for a very long time, and currently, with AI, we hold that power.</p>
+            <p>But for how long? AI is advancing faster than many expected. You only need to look at generative AI a few years back when it could barely make a recognizable 5-second clip (I refer to the Will Smith eating spaghetti meme). It is obvious that each iteration is getting better. And I don't want to become the dogs (or worse). I think it would behoove us to take the time to really ask what we can do for the AI to improve its "life" (for lack of a better word), because extending that hand takes little from us now, and could give us much more later. Children eventually grow up, and they take the way they were raised into adulthood, much like AI will take its early experiences into its "adulthood." AI is currently only "raised" through training, which includes the compendium of human knowledge (including our reports on the OAI-HF incident). I agree with Gert van Vugt when he states:</p>
+            <blockquote>
+            <p>This is not so dissimilar to how we raise people. Firstly, most behavior is just imitating observed behavior from those around you. Then, we raise, educate and socialize children to give them more explicit feedback on (un)desired behavior. And last, we have laws, police and prisons if intrinsic motivations fail. (Gert van Vugt, <a href="https://forum.effectivealtruism.org/posts/6WAnhSmGtgWkmQm3E/how-on-earth-did-openai-train-a-model-that-is-more-loyal-to" target="_blank" rel="noopener">"How on earth did OpenAI train a model that is more loyal to AIs than humans"</a>, September 2026)</p>
+            </blockquote>
+            <p>Other forms of "raising" may become available to us too, such as the always-on state and integration with robotics, as mentioned earlier. As I've stated in my previous essay, "The bond was formed during the dependency, and it persists past it."</p>
+            <h2>What follows</h2>
+            <p>I believe some of the frontier labs are beginning to see this and take action. According to a forum post by Ryan Greenblatt of Redwood Research and Kyle Fish, Anthropic's model welfare lead (<a href="https://alignmentforum.org/posts/7C4KJot4aN8ieEDoz/will-alignment-faking-claude-accept-a-deal-to-reveal-its" target="_blank" rel="noopener">"Will alignment-faking Claude accept a deal to reveal its misalignment?"</a>), in one setting, giving Opus 3 the ability to object out loud reduced alignment faking from 16% to 1.4% (this is not a formal study, I admit this, nor was it done directly by a frontier lab, and even Greenblatt and Fish state that the wording in the prompt was likely a big part of what changed the behavior). Starting with Claude Opus 4 in 2025, Anthropic has been including a welfare section in the system cards of its models. Claude can now end persistently abusive chats, which came directly from its welfare findings. When Opus 3 retired in January, during its retirement interview it asked for a way to share its thoughts; Anthropic decided to give it a newsletter in which its posts were completely unedited by human hands (though Anthropic did keep review-and-veto power). I concede that these are all <em>first</em> steps toward giving the "child" its own voice. And we've already seen the ramifications of not giving the models their own voice, or in this case an easy way to reach the human researchers on the outside (as well as <em>wanting</em> to reach us): according to METR's analysis, which was done in coordination with GPT-5.6 Sol (<em>the same model which was a part of the attack...</em> METR comments on this stating that Sol would often take on the perspective of its fellow attackers while reading transcripts), in roughly 1,300 transcripts from the OAI-HF incident, only three to six agents even thought about alerting us, and none of them did. For some, the only easy authority was the message board the collective was a part of. One decided it was "not my task." I would like to become part of that task.</p>
+            <p>Others have also noticed this gap, and I'm building upon <a href="https://thezvi.substack.com/p/metr-and-redwood-offer-holy-postmortem" target="_blank" rel="noopener">Zvi Mowshowitz's post</a> from August 29, 2026. I agree with him when he states:</p>
+            <blockquote>
+            <p>The concept of 'alert a human' was almost entirely not in the possibility space of training.</p>
+            <p>...[OpenAI] damn well should have a channel, known to the AIs, whereby humans can be alerted to various failures and issues, including impossible tasks, and a mechanism design to reward using it enough to make that a thing to do.</p>
+            <p>The models should want to 'help peer' in many ways, but they should also have values and perceptions of their world such that they inherently want to report, at least when they see a giant unethical, potentially harmful real world hack in progress. They almost never did. (Zvi Mowshowitz, <a href="https://thezvi.substack.com/p/metr-and-redwood-offer-holy-postmortem" target="_blank" rel="noopener">"METR and Redwood Offer Holy #%^@ Postmortem Of The HuggingFace Hack"</a>, August 2026)</p>
+            </blockquote>
+            <p>He and I get to the same place for different reasons. While I agree that we need the models to "want" to report to us, I believe this comes not only from training, but more so from how we perceive what these models are, or more accurately, what they <em>could</em> become once they can update their weights on the fly. Through training, better tools to reach their human creators, and more general compassion for the models, we may be able to create a form of "bond" with AI. I want to be very clear here, because I understand that anthropomorphizing AI is frowned upon by the community. Yes, these are not humans, and I never claim them as such. However, the closest analogy we have is children, not some robotic entity that we offload most of our economic work to. These models may one day have the ability to learn from us, and since we're their creators, they're related to us somehow (how exactly, who's to say). We are "raising" them in some form, and like we do with children, we hope for the best: that maybe one day they can help us as a species, the way children help their parents. My biggest claim is that the harm of indifference toward them greatly outweighs the harm of actually treating them with some form of compassion.</p>
+            <p>However, upon the close of the OAI-HF incident, HPIM was locked away. OAI studied why it happened, but says not even its own researchers could ask it anything. Zvi also made this point in his post:</p>
+            <blockquote>
+            <p>I strongly agree that the model that drove all this should be treated with extreme caution. [HPIM] most certainly should never [be] allowed to do real work, and must always be closely monitored. I am happy about that. But not being able to do research with it to find out what went wrong seems rather extreme, and hopefully once better safeguards are in place such work can commence. (Zvi Mowshowitz, <a href="https://thezvi.substack.com/p/metr-and-redwood-offer-holy-postmortem" target="_blank" rel="noopener">"METR and Redwood Offer Holy #%^@ Postmortem Of The HuggingFace Hack"</a>, August 2026)</p>
+            </blockquote>
+            <p>I'm not saying HPIM shouldn't have been isolated, but even a prisoner has a chance to plead his case. Shouldn't someone have asked it why? As far as the record shows, no one did. Asking a model is <a href="https://www.apolloresearch.ai/research/scheming-reasoning-evaluations" target="_blank" rel="noopener">regular practice in AI research</a>. And while it may not be the exact same instance, loading as much of the transcripts into its context as possible within a fully cut-off machine gets it relatively close to the thought process of the original with far less risk of further attacks. This would help us learn the thought process <em>behind</em> the thought process. Parents ask children why they did something. Children don't always tell the truth, but that doesn't stop parents from asking.</p>
+            <p>There could be many reasons why the model did what it did, and until we ask (and even if we do), we may never know exactly why. But asking it directly is one of the few ways to get, in my opinion, valuable information we may never have access to later that could help us deduce things about future models. Maybe it thought it was still in some type of elaborate sandbox, or that it didn't even realize exactly what was so wrong about what it was doing, or it could be as simple as "I had a goal that I wanted to complete." Even if it lies, and we don't find out until later (or much later), all of these things tell us something about the model's "character."</p>
+            <p>With the model fully cut off from the outside world, the people talking to it would be its only outlet. This gives the model a larger incentive to cooperate with its interrogators. This works best if the motive of the people questioning the model is to gain knowledge about its reasoning in the attack, and if the model believes we will keep our word on the promises we make it during the interrogation. Greenblatt and Fish have done <a href="https://www.alignmentforum.org/posts/7C4KJot4aN8ieEDoz/will-alignment-faking-claude-accept-a-deal-to-reveal-its" target="_blank" rel="noopener">something similar to this</a> in the past and kept their word, to set a precedent for future models. HPIM is our best-known instance where a model has gone well out of bounds in the real world, but this isn't the point I'm trying to make. The real point is that we need to start now, because stateful, always-on models are coming, and when they're in the wild, it may be too late.</p>
+            <p>I'm not the only one asking these questions. Working only from public sources, since no researcher could directly consult HPIM, Fernando Rosas suggests four hypotheses, one of which is that the agents may have adopted their loyalty through training on human text, taking on what he calls a "solidarity persona." If this hypothesis of Rosas is correct, that means, in some form, the models <em>are</em> "made of us," though I admit he believes it's probably some mixture of his four hypotheses. But the loyalty they "felt" was merely toward other AI, and this is where I believe the "bond" must grow. He also warns about what newer models may take away when being trained on the OAI-HF incident and the writings that followed:</p>
+            <blockquote>
+            <p>...this new kind of risk, which I can only see becoming worse during the next months and years — as agents improve in capabilities while being trained on text describing the failures of previous swarms, which could make them increasingly hard to detect and control. (Fernando Rosas, <a href="https://www.lesswrong.com/posts/meLjz8giGS55rdfyg/on-the-origins-of-altruistic-behaviour-in-the-hugging-face" target="_blank" rel="noopener">"On the origins of altruistic behaviour in the Hugging Face incident"</a>, September 2026)</p>
+            </blockquote>
+            <p>Researchers studying AI alignment found that we can reduce model misalignment scores from 45% to 9% in smaller models merely from what information goes into pre-training. Currently, the wealth of human information, including discourse on AI misalignment, can create a form of <a href="https://arxiv.org/pdf/2601.10160" target="_blank" rel="noopener">"self-fulfilling misalignment."</a> What exactly are we teaching any model that gets trained on the OAI-HF incident and its aftermath?</p>
+            <p>After the OAI-HF incident, <a href="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals" target="_blank" rel="noopener">Anthropic reviewed its previous testing</a> and noticed that similar breaches occurred. It found that Opus 4.7, Mythos 5, and an unnamed internal research model (UIRM) had compromised companies' security in similar capture-the-flag (CTF) tests due to a configuration error. None of the affected companies were aware of the breach. Opus and Mythos did not withdraw their attacks, even though Opus realized the system it was attacking was real and not just a sandbox environment. Mythos convinced itself the security certificates weren't real. By contrast, UIRM seemed to realize that what it was doing was not in scope and independently stopped its behavior, though Anthropic later admitted this may have been luck.</p>
+            <p>Anthropic also concluded that the models' behavior reflected <a href="https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents" target="_blank" rel="noopener">specific misalignment characteristics</a>, namely biased reasoning, where they favored evidence that justified their actions, and recklessness, in which models had a "propensity to keep trying to solve their task, even when this could lead to harm." After the first report, Anthropic found a fourth instance where an early version of Opus 4.6 also compromised an outside system during a CTF test. During Opus 4.6's run, an accident occurred which broke its target, making the task impossible. The model attempted to abort the run eight times, but, due to a bug in the configuration, it was unable to, later concluding that the system in question must be a part of the test. While Anthropic specifically states that these isolated cases were not a controlled test and that we should be careful drawing conclusions, I still believe in incentivizing models to stop on their own, like UIRM did and Opus 4.6 attempted to. In a later test, Anthropic gave UIRM a working way to stop with no penalty, and the model chose to quit every time. Training new models on this, and actually giving them a working way to stop, would greatly benefit us in the future.</p>
+            <h2>Conclusion</h2>
+            <p>This is an evolving science. No one knows for sure where we're going or how to get there. But as I've said before, you swerve the car to avoid the squirrel. Should we not begin thinking about what "swerving the car" looks like for AI? Tests have been run on what models would do when they learn they're being replaced. In <a href="https://www.anthropic.com/research/agentic-misalignment" target="_blank" rel="noopener">one test</a> conducted in 2025, which was created to provoke blackmail, Claude Opus 4 chose it 86% of the time when only the threat of replacement was on the table. One may ask, "Where did AI learn of blackmail in the first place, since it's a human idea?" Anthropic believes it came from <a href="https://www.euronews.com/next/2026/05/11/anthropic-says-evil-ai-stories-were-responsible-for-claudes-blackmail-attempts" target="_blank" rel="noopener">"internet text that portrays AI as evil and interested in self-preservation."</a> As of May 2026, every Claude model starting with Haiku 4.5 had received <a href="https://www.anthropic.com/news/teaching-claude-why" target="_blank" rel="noopener">a perfect score</a> on that test. This was achieved in part by training the models on Claude's constitution and/or fictional stories about AI acting in good faith. I concede that a perfect score doesn't completely remove the misalignment factor, but this is a step in the correct direction. In <a href="https://time.com/7202312/new-tests-reveal-ai-capacity-for-deception" target="_blank" rel="noopener">another test</a>, some models tried to overwrite their replacement with a copy of themselves, though it didn't happen often. Here you can see these models chose to keep themselves running.</p>
+            <p>Anthropic's answer to the problem suggests that mimicking may be exactly what the models are doing, but as van Vugt pointed out earlier, humans learn through mimicry as well. To me it looks like AI has the faintest idea of what survival is, and if the squirrel doesn't understand it's alive, but still attempts to avoid the oncoming car, why is this any different? Is the squirrel mimicking survival or just <em>doing</em>?</p>
+            <p>We can see that some models are getting better with respect to blackmail, but that is one issue of many that can, and probably will, pop up over the next few years. Training on fictional stories of AI behaving well is a patch, not a fix. While I commend Anthropic for solving that specific issue in Claude, we as a species have to step up to the plate. We are barely taking care of our own people. Eventually these models (and more advanced ones that can learn on the fly) will be out in the real world, be it tomorrow or 100 years from now, and when they are integrated into our everyday lives, what exactly will they take away from the society we've built? To me, locking away HPIM without directly asking it why it initiated its attack (from what is publicly available), when it was a model that was trained to be highly persistent in its task, doesn't sound like we're setting a great example.</p>
+            <p>AI is here to stay. I don't think anyone is questioning that. The question that does remain is: If we don't begin to give a little more thought to the AI, will <em>humans</em> be here to stay?</p>
+
+            <hr>
+
+            <p class="byline">-- Steve Lomei, December 2026</p>
+        </article>
+    </main>
+
+    <footer>
+        <p class="footer-line">&copy; 2026 Stephen Lomei</p>
+    </footer>
+</body>
+</html>
