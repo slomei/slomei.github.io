@@ -3,575 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stephen Lomei — 1st Assistant Editor</title>
+    <title>Stephen Lomei — Writing on AI Safety</title>
+    <meta name="description" content="Stephen Lomei writes about AI safety research and is studying computer science to work in AI alignment, after 13 years in post-production at Blue Sky Studios and Netflix Animation.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Stephen Lomei">
+    <meta property="og:title" content="Stephen Lomei — Writing on AI Safety">
+    <meta property="og:description" content="Stephen Lomei writes about AI safety research and is studying computer science to work in AI alignment, after 13 years in post-production at Blue Sky Studios and Netflix Animation.">
+    <meta property="og:url" content="https://slomei.com/">
+    <meta name="twitter:card" content="summary">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg: #0a0a0a;
-            --bg-subtle: #111111;
-            --surface: #161616;
-            --border: #222222;
-            --text: #d4d4d8;
-            --text-bright: #f4f4f5;
-            --text-dim: #71717a;
-            --text-mid: #a1a1aa;
-            --accent: #145545;
-            --accent-bright: #1a7a62;
-        }
-
-        body {
-            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        main {
-            max-width: 880px;
-            margin: 0 auto;
-            padding: 40px 24px 40px;
-        }
-
-        /* ── Header ── */
-        header {
-            text-align: center;
-            margin-bottom: 32px;
-        }
-
-        .availability {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'DM Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--accent-bright);
-            letter-spacing: 0.06em;
-            margin-bottom: 14px;
-            text-transform: uppercase;
-        }
-
-        .availability::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background: var(--accent-bright);
-            border-radius: 50%;
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-
-        h1 {
-            font-size: 2.2rem;
-            font-weight: 600;
-            color: var(--text-bright);
-            letter-spacing: -0.02em;
-            margin-bottom: 6px;
-        }
-
-        .title {
-            font-size: 0.9rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-        }
-
-        .title-spec {
-            margin-top: 7px;
-            font-size: 0.82rem;
-            color: var(--text-mid);
-            text-transform: uppercase;
-            letter-spacing: 0.13em;
-        }
-
-        /* ── Reel / Carousel ── */
-        .reel-section {
-            margin-bottom: 36px;
-        }
-
-        .reel {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            border-radius: 6px;
-            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
-            border: 1px solid var(--border);
-        }
-
-        .slide {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s ease;
-            z-index: 1;
-        }
-
-        .slide.active {
-            opacity: 1;
-            pointer-events: auto;
-            z-index: 2;
-        }
-
-        .slide iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        .carousel-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 4;
-            width: 42px;
-            height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-            background: rgba(10, 10, 10, 0.55);
-            border: 1px solid var(--border);
-            border-radius: 50%;
-            color: var(--text-bright);
-            cursor: pointer;
-            opacity: 0.85;
-            transition: opacity 0.25s, background 0.2s, border-color 0.2s;
-            -webkit-backdrop-filter: blur(4px);
-            backdrop-filter: blur(4px);
-        }
-
-        .carousel-arrow svg {
-            width: 20px;
-            height: 20px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2.5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .carousel-arrow:hover {
-            background: var(--accent);
-            border-color: var(--accent-bright);
-        }
-
-        .carousel-arrow.prev { left: 12px; }
-        .carousel-arrow.next { right: 12px; }
-
-        @media (hover: hover) {
-            .carousel-arrow { opacity: 0; }
-            .reel:hover .carousel-arrow { opacity: 1; }
-        }
-
-        .carousel-meta {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            margin-top: 14px;
-        }
-
-        .carousel-caption {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.72rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--text-dim);
-        }
-
-        .carousel-dots {
-            display: flex;
-            gap: 8px;
-        }
-
-        .dot {
-            width: 8px;
-            height: 8px;
-            padding: 0;
-            border: none;
-            border-radius: 50%;
-            background: var(--border);
-            cursor: pointer;
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .dot:hover { background: var(--text-dim); }
-
-        .dot.active {
-            background: var(--accent-bright);
-            transform: scale(1.15);
-        }
-
-        /* ── Bio ── */
-        .bio {
-            max-width: 640px;
-            margin: 0 auto 36px;
-            text-align: center;
-            font-size: 1.05rem;
-            line-height: 1.6;
-            color: var(--text-mid);
-        }
-
-        /* ── Projects ── */
-        .project-section {
-            margin-bottom: 36px;
-        }
-
-        .project-card + .project-card {
-            margin-top: 12px;
-        }
-
-        .section-label {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.7rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            margin-bottom: 14px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .project-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 20px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 16px;
-        }
-
-        .project-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .project-name {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--text-bright);
-            letter-spacing: -0.01em;
-            margin-bottom: 4px;
-        }
-
-        .project-tagline {
-            font-size: 0.92rem;
-            color: var(--text-mid);
-            line-height: 1.5;
-            margin-bottom: 8px;
-        }
-
-        .project-context {
-            font-size: 0.82rem;
-            color: var(--text-dim);
-            font-style: italic;
-        }
-
-        .project-link {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.78rem;
-            color: var(--accent-bright);
-            text-decoration: none;
-            white-space: nowrap;
-            letter-spacing: 0.03em;
-            padding: 6px 12px;
-            border: 1px solid var(--accent);
-            border-radius: 4px;
-            transition: background 0.2s, color 0.2s;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        .project-link:hover {
-            background: var(--accent);
-            color: var(--text-bright);
-        }
-
-        /* ── Credits summary ── */
-        .credits-summary {
-            margin-bottom: 36px;
-        }
-
-        .credits-summary p {
-            font-size: 0.95rem;
-            color: var(--text-mid);
-            line-height: 1.6;
-        }
-
-        .credits-summary a {
-            color: var(--text);
-            text-decoration: none;
-            border-bottom: 1px solid var(--border);
-            transition: color 0.2s, border-color 0.2s;
-        }
-
-        .credits-summary a:hover {
-            color: var(--text-bright);
-            border-color: var(--text-dim);
-        }
-
-        /* ── Contact ── */
-        .contact-section {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 24px;
-            flex-wrap: wrap;
-        }
-
-        .contact-section a {
-            color: var(--text);
-            text-decoration: none;
-            font-size: 0.88rem;
-            letter-spacing: 0.03em;
-            padding-bottom: 2px;
-            border-bottom: 1px solid var(--border);
-            transition: color 0.2s, border-color 0.2s;
-        }
-
-        .contact-section a:hover {
-            color: var(--text-bright);
-            border-color: var(--text-dim);
-        }
-
-        .contact-divider {
-            width: 3px;
-            height: 3px;
-            background: var(--text-dim);
-            border-radius: 50%;
-        }
-
-        .resume-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .resume-link svg {
-            width: 14px;
-            height: 14px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        /* ── Footer ── */
-        footer {
-            max-width: 880px;
-            margin: 0 auto;
-            padding: 0 24px 24px;
-            text-align: center;
-        }
-
-        .footer-line {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.7rem;
-            color: #333;
-            letter-spacing: 0.05em;
-        }
-
-        /* ── Responsive ── */
-        @media (max-width: 640px) {
-            main {
-                padding: 40px 16px 60px;
-            }
-
-            h1 {
-                font-size: 1.7rem;
-            }
-
-            .bio {
-                font-size: 0.95rem;
-                margin-bottom: 40px;
-            }
-
-            .project-card {
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            .project-link {
-                align-self: flex-start;
-            }
-
-            .contact-section {
-                flex-direction: column;
-                gap: 14px;
-            }
-
-            .contact-divider {
-                display: none;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+    <nav class="topbar" aria-label="Site">
+        <div class="topbar-inner">
+            <a href="index.html" class="topbar-name">Stephen Lomei</a>
+            <div class="topbar-links">
+                <a href="index.html#writing" class="active">Writing</a>
+                <a href="editing.html">Editing</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
     <main>
-        <header>
+        <header class="hero">
             <p class="availability">Available for work</p>
             <h1>Stephen Lomei</h1>
-            <p class="title">1st Assistant Editor · Animation</p>
-            <p class="title-spec">AI Workflows &amp; Emerging Post Technology</p>
+            <p class="title">Writing on AI Safety</p>
         </header>
 
-        <div class="reel-section">
-            <div class="carousel">
-                <div class="reel">
-                    <div class="slide active">
-                        <iframe
-                            src="https://player.vimeo.com/video/1166552214?title=0&byline=0&portrait=0&dnt=1"
-                            allowfullscreen
-                            allow="fullscreen"
-                            title="Animation Reel">
-                        </iframe>
-                    </div>
-                    <div class="slide">
-                        <iframe
-                            src="https://player.vimeo.com/video/1209910017?title=0&byline=0&portrait=0&dnt=1"
-                            allowfullscreen
-                            allow="fullscreen"
-                            title="AI Reel">
-                        </iframe>
-                    </div>
-                    <button class="carousel-arrow prev" type="button" aria-label="Previous video">
-                        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-                    </button>
-                    <button class="carousel-arrow next" type="button" aria-label="Next video">
-                        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-                    </button>
-                </div>
-                <div class="carousel-meta">
-                    <p class="carousel-caption">Animation Reel</p>
-                    <div class="carousel-dots">
-                        <button class="dot active" type="button" aria-label="Show Animation Reel"></button>
-                        <button class="dot" type="button" aria-label="Show AI Reel"></button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <p class="bio">
-            13 years in post-production, including feature animation editorial at Netflix Animation
-            and Blue Sky Studios. Experienced across the full editorial pipeline, from storyboard
-            ingest through final delivery. Remote-collaboration fluent, having worked from New York
-            on Burbank-based productions from 2021 to 2024.
+            I've worked in post-production since 2013, most of it in feature animation editorial
+            at Blue Sky Studios and Netflix Animation. In editorial, the job is taking a mountain
+            of material and finding the story in it for an audience that wasn't in the room.
+            I'm now studying computer science to work in AI alignment, and I take the same
+            approach to AI safety research: read the papers and reports closely, then write
+            about what they show and why it matters.
         </p>
 
-        <div class="project-section">
-            <p class="section-label">Writing</p>
-            <a href="thats-not-my-task.html" class="project-card" style="text-decoration: none; color: inherit;">
-                <div class="project-info">
-                    <h2 class="project-name">"That's Not My Task": Why the Hugging Face Incident Changed My Mind</h2>
-                    <p class="project-tagline">Because of the OpenAI-Hugging Face incident, I realized that "being made of us" isn't enough.</p>
+        <section class="section" id="writing">
+            <h2 class="section-label">Writing</h2>
+            <a href="thats-not-my-task.html" class="card">
+                <div class="card-body">
+                    <p class="card-meta">December 2026 · Follow-up</p>
+                    <h3 class="card-name">"That's Not My Task": Why the Hugging Face Incident Changed My Mind</h3>
+                    <p class="card-tagline">Because of the OpenAI-Hugging Face incident, I realized that "being made of us" isn't enough.</p>
                 </div>
-                <span class="project-link">Read ↗</span>
+                <span class="card-action">Read ↗</span>
             </a>
-            <a href="ant-analogy.html" class="project-card" style="text-decoration: none; color: inherit;">
-                <div class="project-info">
-                    <h2 class="project-name">The Ant Analogy Fails Because AI Is Made of Us</h2>
-                    <p class="project-tagline">A layman's case for why the most common argument about AI existential risk has a basic flaw.</p>
+            <a href="ant-analogy.html" class="card">
+                <div class="card-body">
+                    <p class="card-meta">March 2026 · Updated</p>
+                    <h3 class="card-name">The Ant Analogy Fails Because AI Is Made of Us</h3>
+                    <p class="card-tagline">A layman's case for why the most common argument about AI existential risk has a basic flaw.</p>
+                    <p class="card-note">I've changed my mind on parts of this. The follow-up explains why.</p>
                 </div>
-                <span class="project-link">Read ↗</span>
+                <span class="card-action">Read ↗</span>
             </a>
-        </div>
+        </section>
 
-        <div class="project-section">
-            <p class="section-label">Projects</p>
-            <div class="project-card">
-                <div class="project-info">
-                    <h2 class="project-name">First Contact</h2>
-                    <p class="project-tagline">A personal AI agent built with Claude Code and the Anthropic API. Not a chatbot — an agent that actually does things.</p>
-                    <p class="project-context">Built by a video editor with 13 years in post-production, not a software engineer.</p>
+        <section class="section">
+            <h2 class="section-label">Projects</h2>
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-name">First Contact</h3>
+                    <p class="card-tagline">A personal AI agent built with Claude Code and the Anthropic API. Not a chatbot — an agent that actually does things.</p>
+                    <p class="card-context">Built by a video editor with 13 years in post-production, not a software engineer.</p>
                 </div>
-                <a href="https://github.com/slomei/first-contact" target="_blank" rel="noopener" class="project-link">GitHub ↗</a>
+                <a href="https://github.com/slomei/first-contact" target="_blank" rel="noopener" class="card-action">GitHub ↗</a>
             </div>
-        </div>
+        </section>
 
-        <div class="credits-summary">
-            <p class="section-label">Select Credits</p>
-            <p>Credits include <em>Rio 2</em>, <em>The Peanuts Movie</em>, and <em>Ferdinand</em>, with uncredited work on <em>Ice Age: Collision Course</em>, <em>Nimona</em>, <em>Ultraman: Rising</em>, and <em>Steps</em>. <a href="/credits.html">View full filmography ↗</a></p>
-        </div>
+        <section class="section">
+            <h2 class="section-label">Editing</h2>
+            <a href="editing.html" class="card">
+                <div class="card-body">
+                    <h3 class="card-name">Animation Reel &amp; Credits</h3>
+                    <p class="card-tagline">1st Assistant Editor at Blue Sky Studios and Netflix Animation. Credits include <em>Rio 2</em>, <em>The Peanuts Movie</em>, and <em>Ferdinand</em>.</p>
+                </div>
+                <span class="card-action">View ↗</span>
+            </a>
+        </section>
+    </main>
 
-        <div class="contact-section">
+    <footer class="site-footer" id="contact">
+        <div class="contact">
             <a href="mailto:steve@slomei.com">steve@slomei.com</a>
             <span class="contact-divider"></span>
             <a href="https://www.linkedin.com/in/steve-lomei-53169a25/" target="_blank" rel="noopener">LinkedIn</a>
             <span class="contact-divider"></span>
-            <a href="/Stephen_Lomei_Resume.pdf" target="_blank" class="resume-link">
-                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <a href="Stephen_Lomei_Resume.pdf" target="_blank" class="resume-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 Résumé
             </a>
         </div>
-    </main>
-
-    <footer>
         <p class="footer-line">© 2026 Stephen Lomei</p>
     </footer>
-
-    <script>
-        (function () {
-            var carousel = document.querySelector('.carousel');
-            if (!carousel) return;
-
-            var slides = carousel.querySelectorAll('.slide');
-            var dots = carousel.querySelectorAll('.dot');
-            var caption = carousel.querySelector('.carousel-caption');
-            var labels = ['Animation Reel', 'AI Reel'];
-            var current = 0;
-
-            function pause(i) {
-                var frame = slides[i].querySelector('iframe');
-                if (frame && frame.contentWindow) {
-                    frame.contentWindow.postMessage('{"method":"pause"}', '*');
-                }
-            }
-
-            function go(index) {
-                var count = slides.length;
-                var next = ((index % count) + count) % count;
-                if (next === current) return;
-                pause(current);
-                slides[current].classList.remove('active');
-                dots[current].classList.remove('active');
-                slides[next].classList.add('active');
-                dots[next].classList.add('active');
-                caption.textContent = labels[next];
-                current = next;
-            }
-
-            carousel.querySelector('.next').addEventListener('click', function () { go(current + 1); });
-            carousel.querySelector('.prev').addEventListener('click', function () { go(current - 1); });
-
-            dots.forEach(function (dot, i) {
-                dot.addEventListener('click', function () { go(i); });
-            });
-
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'ArrowRight') go(current + 1);
-                else if (e.key === 'ArrowLeft') go(current - 1);
-            });
-        })();
-    </script>
 </body>
 </html>

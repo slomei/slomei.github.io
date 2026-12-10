@@ -4,219 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>"That's Not My Task": Why the Hugging Face Incident Changed My Mind — Stephen Lomei</title>
+    <meta name="description" content="Because of the OpenAI-Hugging Face incident, I realized that &quot;being made of us&quot; isn't enough. More caution and consideration in how we train, as well as treat, models going forward can still save us.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Stephen Lomei">
+    <meta property="og:title" content="&quot;That's Not My Task&quot;: Why the Hugging Face Incident Changed My Mind">
+    <meta property="og:description" content="Because of the OpenAI-Hugging Face incident, I realized that &quot;being made of us&quot; isn't enough. More caution and consideration in how we train, as well as treat, models going forward can still save us.">
+    <meta property="og:url" content="https://slomei.com/thats-not-my-task.html">
+    <meta name="twitter:card" content="summary">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg: #0a0a0a;
-            --bg-subtle: #111111;
-            --surface: #161616;
-            --border: #222222;
-            --text: #d4d4d8;
-            --text-bright: #f4f4f5;
-            --text-dim: #71717a;
-            --text-mid: #a1a1aa;
-            --accent: #145545;
-            --accent-bright: #1a7a62;
-        }
-
-        body {
-            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        main {
-            max-width: 880px;
-            margin: 0 auto;
-            padding: 40px 24px 40px;
-        }
-
-        .back-link {
-            display: inline-block;
-            font-family: 'DM Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            text-decoration: none;
-            letter-spacing: 0.03em;
-            margin-bottom: 32px;
-            padding-bottom: 2px;
-            border-bottom: 1px solid var(--border);
-            transition: color 0.2s, border-color 0.2s;
-        }
-
-        .back-link:hover {
-            color: var(--text-bright);
-            border-color: var(--text-dim);
-        }
-
-        .essay {
-            max-width: 640px;
-            margin: 0 auto;
-        }
-
-        .essay h1 {
-            font-size: 2rem;
-            font-weight: 600;
-            color: var(--text-bright);
-            letter-spacing: -0.02em;
-            line-height: 1.25;
-            margin-bottom: 12px;
-        }
-
-        .essay .subtitle {
-            font-size: 1.05rem;
-            color: var(--text-mid);
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .essay .transparency {
-            font-size: 0.9rem;
-            font-style: italic;
-            color: var(--text-dim);
-            line-height: 1.7;
-            margin-bottom: 36px;
-            padding: 16px 20px;
-            border-left: 2px solid var(--border);
-        }
-
-        .essay h2 {
-            font-size: 1.35rem;
-            font-weight: 600;
-            color: var(--text-bright);
-            letter-spacing: -0.01em;
-            margin-top: 40px;
-            margin-bottom: 16px;
-        }
-
-        .essay p {
-            font-size: 1.05rem;
-            line-height: 1.75;
-            color: var(--text);
-            margin-bottom: 18px;
-        }
-
-        .essay hr {
-            border: none;
-            border-top: 1px solid var(--border);
-            margin: 36px 0;
-        }
-
-        .essay em {
-            font-style: italic;
-        }
-
-        .essay strong {
-            font-weight: 600;
-            color: var(--text-bright);
-        }
-
-        .essay .closing {
-            font-style: italic;
-            color: var(--text-mid);
-            margin-top: 36px;
-            padding-top: 24px;
-            border-top: 1px solid var(--border);
-        }
-
-        .essay .closing p {
-            color: var(--text-mid);
-            font-size: 0.95rem;
-        }
-
-        .essay .byline {
-            font-style: normal;
-            color: var(--text-dim);
-            font-size: 0.9rem;
-            margin-top: 24px;
-        }
-
-        footer {
-            max-width: 880px;
-            margin: 0 auto;
-            padding: 0 24px 24px;
-            text-align: center;
-        }
-
-        .footer-line {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.7rem;
-            color: #333;
-            letter-spacing: 0.05em;
-        }
-
-        @media (max-width: 640px) {
-            main {
-                padding: 40px 16px 60px;
-            }
-
-            .essay h1 {
-                font-size: 1.6rem;
-            }
-
-            .essay h2 {
-                font-size: 1.15rem;
-            }
-
-            .essay p,
-            .essay .subtitle {
-                font-size: 0.95rem;
-            }
-        }
-
-        .essay a {
-            color: var(--text-bright);
-            text-decoration: underline;
-            text-decoration-color: var(--accent-bright);
-            text-underline-offset: 3px;
-        }
-
-        .essay a:hover {
-            text-decoration-color: var(--text-bright);
-        }
-
-        .essay blockquote {
-            margin: 0 0 18px;
-            padding: 2px 0 2px 20px;
-            border-left: 2px solid var(--accent-bright);
-        }
-
-        .essay blockquote p {
-            color: var(--text-mid);
-        }
-
-        .essay blockquote ol {
-            margin: 0 0 18px 1.4em;
-            color: var(--text-mid);
-        }
-
-        .essay blockquote li {
-            font-size: 1.05rem;
-            line-height: 1.75;
-            margin-bottom: 6px;
-        }
-
-        @media (max-width: 640px) {
-            .essay blockquote li { font-size: 0.95rem; }
-        }
-    </style>
+    <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-    <main>
-        <a href="index.html" class="back-link">&larr; Back to home</a>
+    <nav class="topbar" aria-label="Site">
+        <div class="topbar-inner">
+            <a href="index.html" class="topbar-name">Stephen Lomei</a>
+            <div class="topbar-links">
+                <a href="index.html#writing" class="active">Writing</a>
+                <a href="editing.html">Editing</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
 
+    <main>
         <article class="essay">
             <h1>"That's Not My Task": Why the Hugging Face Incident Changed My Mind</h1>
+            <p class="essay-date">Steve Lomei · December 2026</p>
 
             <p class="subtitle"><em>tl;dr: I originally thought that AI being made of us (trained on the wealth of human knowledge; I'm an optimist about AI) would be enough to save us from a situation where AI would strike us down. Because of the OpenAI-Hugging Face incident this year, I realized that "being made of us" isn't enough. I build upon Zvi Mowshowitz's and Fernando Rosas's posts to argue that more caution and consideration in how we train, <strong>as well as treat</strong>, models going forward can still save us. We need to set a better example.</em></p>
 
@@ -298,10 +113,38 @@
 
             <p class="byline">-- Steve Lomei, December 2026</p>
         </article>
+
+        <aside class="essay-end">
+            <section class="section">
+                <h2 class="section-label">About</h2>
+                <p class="essay-about">I'm Steve Lomei. I've worked in post-production since 2013, mostly in feature animation editorial, and I'm now studying computer science to work in AI alignment. <a href="index.html">More about me</a></p>
+            </section>
+            <section class="section">
+                <h2 class="section-label">More writing</h2>
+                <a href="ant-analogy.html" class="card">
+                    <div class="card-body">
+                        <p class="card-meta">March 2026 · Updated</p>
+                        <h3 class="card-name">The Ant Analogy Fails Because AI Is Made of Us</h3>
+                        <p class="card-tagline">A layman's case for why the most common argument about AI existential risk has a basic flaw.</p>
+                    </div>
+                    <span class="card-action">Read ↗</span>
+                </a>
+            </section>
+        </aside>
     </main>
 
-    <footer>
-        <p class="footer-line">&copy; 2026 Stephen Lomei</p>
+    <footer class="site-footer" id="contact">
+        <div class="contact">
+            <a href="mailto:steve@slomei.com">steve@slomei.com</a>
+            <span class="contact-divider"></span>
+            <a href="https://www.linkedin.com/in/steve-lomei-53169a25/" target="_blank" rel="noopener">LinkedIn</a>
+            <span class="contact-divider"></span>
+            <a href="Stephen_Lomei_Resume.pdf" target="_blank" class="resume-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Résumé
+            </a>
+        </div>
+        <p class="footer-line">© 2026 Stephen Lomei</p>
     </footer>
 </body>
 </html>

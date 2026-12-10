@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stephen Lomei — 1st Assistant Editor</title>
+    <meta name="description" content="Animation reel, credits, and résumé for Stephen Lomei, 1st Assistant Editor at Blue Sky Studios and Netflix Animation.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Stephen Lomei">
+    <meta property="og:title" content="Stephen Lomei — 1st Assistant Editor">
+    <meta property="og:description" content="Animation reel, credits, and résumé for Stephen Lomei, 1st Assistant Editor at Blue Sky Studios and Netflix Animation.">
+    <meta property="og:url" content="https://slomei.com/editing.html">
+    <meta name="twitter:card" content="summary">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <nav class="topbar" aria-label="Site">
+        <div class="topbar-inner">
+            <a href="index.html" class="topbar-name">Stephen Lomei</a>
+            <div class="topbar-links">
+                <a href="index.html#writing">Writing</a>
+                <a href="editing.html" class="active">Editing</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="hero">
+            <p class="availability">Available for work</p>
+            <h1>Stephen Lomei</h1>
+            <p class="title">1st Assistant Editor · Animation</p>
+            <p class="title-spec">AI Workflows &amp; Emerging Post Technology</p>
+        </header>
+
+        <div class="reel-section">
+            <div class="carousel">
+                <div class="reel">
+                    <div class="slide active">
+                        <iframe
+                            src="https://player.vimeo.com/video/1166552214?title=0&byline=0&portrait=0&dnt=1"
+                            allowfullscreen
+                            allow="fullscreen"
+                            title="Animation Reel">
+                        </iframe>
+                    </div>
+                    <div class="slide">
+                        <iframe
+                            src="https://player.vimeo.com/video/1209910017?title=0&byline=0&portrait=0&dnt=1"
+                            allowfullscreen
+                            allow="fullscreen"
+                            title="AI Reel">
+                        </iframe>
+                    </div>
+                    <button class="carousel-arrow prev" type="button" aria-label="Previous video">
+                        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <button class="carousel-arrow next" type="button" aria-label="Next video">
+                        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+                <div class="carousel-meta">
+                    <p class="carousel-caption">Animation Reel</p>
+                    <div class="carousel-dots">
+                        <button class="dot active" type="button" aria-label="Show Animation Reel"></button>
+                        <button class="dot" type="button" aria-label="Show AI Reel"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="bio">
+            13 years in post-production, including feature animation editorial at Netflix Animation
+            and Blue Sky Studios. Experienced across the full editorial pipeline, from storyboard
+            ingest through final delivery. Remote-collaboration fluent, having worked from New York
+            on Burbank-based productions from 2021 to 2024.
+        </p>
+
+        <section class="section credits-summary">
+            <h2 class="section-label">Select Credits</h2>
+            <p>Credits include <em>Rio 2</em>, <em>The Peanuts Movie</em>, and <em>Ferdinand</em>, with uncredited work on <em>Ice Age: Collision Course</em>, <em>Nimona</em>, <em>Ultraman: Rising</em>, and <em>Steps</em>. <a href="credits.html">View full filmography ↗</a></p>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="contact">
+            <a href="mailto:steve@slomei.com">steve@slomei.com</a>
+            <span class="contact-divider"></span>
+            <a href="https://www.linkedin.com/in/steve-lomei-53169a25/" target="_blank" rel="noopener">LinkedIn</a>
+            <span class="contact-divider"></span>
+            <a href="Stephen_Lomei_Resume.pdf" target="_blank" class="resume-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Résumé
+            </a>
+        </div>
+        <p class="footer-line">© 2026 Stephen Lomei</p>
+    </footer>
+
+    <script>
+        (function () {
+            var carousel = document.querySelector('.carousel');
+            if (!carousel) return;
+
+            var slides = carousel.querySelectorAll('.slide');
+            var dots = carousel.querySelectorAll('.dot');
+            var caption = carousel.querySelector('.carousel-caption');
+            var labels = ['Animation Reel', 'AI Reel'];
+            var current = 0;
+
+            function pause(i) {
+                var frame = slides[i].querySelector('iframe');
+                if (frame && frame.contentWindow) {
+                    frame.contentWindow.postMessage('{"method":"pause"}', '*');
+                }
+            }
+
+            function go(index) {
+                var count = slides.length;
+                var next = ((index % count) + count) % count;
+                if (next === current) return;
+                pause(current);
+                slides[current].classList.remove('active');
+                dots[current].classList.remove('active');
+                slides[next].classList.add('active');
+                dots[next].classList.add('active');
+                caption.textContent = labels[next];
+                current = next;
+            }
+
+            carousel.querySelector('.next').addEventListener('click', function () { go(current + 1); });
+            carousel.querySelector('.prev').addEventListener('click', function () { go(current - 1); });
+
+            dots.forEach(function (dot, i) {
+                dot.addEventListener('click', function () { go(i); });
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight') go(current + 1);
+                else if (e.key === 'ArrowLeft') go(current - 1);
+            });
+        })();
+    </script>
+</body>
+</html>
