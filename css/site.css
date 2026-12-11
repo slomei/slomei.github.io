@@ -311,15 +311,6 @@ main {
     min-width: 0;
 }
 
-.card-meta {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 8px;
-}
-
 .card-name {
     font-size: 1.25rem;
     font-weight: 600;
@@ -334,7 +325,6 @@ main {
     line-height: 1.5;
 }
 
-.card-note,
 .card-context {
     margin-top: 8px;
     font-size: 0.82rem;
@@ -364,24 +354,140 @@ a.card:hover .card-action {
     color: var(--text-bright);
 }
 
-/* ── Short text blocks with inline links ── */
-.credits-summary p,
-.essay-about {
+/* Section label with a link on the right, like "All writing →" */
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-head .section-label {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.section-link {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent-bright);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.section-link:hover {
+    color: var(--text-bright);
+}
+
+/* ── Writing list (writing page, homepage, end of each essay) ── */
+.writing {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.post-list {
+    border-top: 1px solid var(--border);
+}
+
+.section-head + .post-list {
+    border-top: 0;
+}
+
+.post {
+    display: block;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    color: inherit;
+    text-decoration: none;
+}
+
+.post-meta {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    text-wrap: balance;
+}
+
+.post-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-bright);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    text-wrap: balance;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s;
+}
+
+a.post:hover .post-title {
+    text-decoration-color: var(--accent-bright);
+}
+
+.post-preview {
+    margin-top: 10px;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-mid);
+    text-wrap: pretty;
+}
+
+.post-note {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    font-style: italic;
+    color: var(--text-dim);
+}
+
+.post-read {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent-bright);
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+}
+
+a.post:hover .post-read {
+    color: var(--text-bright);
+}
+
+/* Short version: date and title only */
+.post-list.compact .post {
+    padding: 16px 0;
+}
+
+.post-list.compact .post-title {
+    font-size: 1.1rem;
+}
+
+/* ── Credits line (editing page) ── */
+.credits-summary p {
     font-size: 0.95rem;
     color: var(--text-mid);
     line-height: 1.6;
 }
 
-.credits-summary a,
-.essay-about a {
+.credits-summary a {
     color: var(--text);
     text-decoration: none;
     border-bottom: 1px solid var(--border);
     transition: color 0.2s, border-color 0.2s;
 }
 
-.credits-summary a:hover,
-.essay-about a:hover {
+.credits-summary a:hover {
     color: var(--text-bright);
     border-color: var(--text-dim);
 }
@@ -511,7 +617,7 @@ a.card:hover .card-action {
     margin-bottom: 6px;
 }
 
-/* About + More writing, after each essay */
+/* More writing, after each essay */
 .essay-end {
     max-width: 640px;
     margin: 56px auto 0;
@@ -682,6 +788,18 @@ a.card:hover .card-action {
 
     .card-action {
         align-self: flex-start;
+    }
+
+    .post-title {
+        font-size: 1.15rem;
+    }
+
+    .post-list.compact .post-title {
+        font-size: 1rem;
+    }
+
+    .post-preview {
+        font-size: 0.95rem;
     }
 
     .essay h1 {
