@@ -386,11 +386,6 @@ a.card:hover .card-action {
 }
 
 /* ── Writing list (writing page, homepage, end of each essay) ── */
-.writing {
-    max-width: 640px;
-    margin: 0 auto;
-}
-
 .post-list {
     border-top: 1px solid var(--border);
 }
@@ -401,7 +396,7 @@ a.card:hover .card-action {
 
 .post {
     display: block;
-    padding: 24px 0;
+    padding: 20px 0;
     border-bottom: 1px solid var(--border);
     color: inherit;
     text-decoration: none;
@@ -418,7 +413,7 @@ a.card:hover .card-action {
 }
 
 .post-title {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     font-weight: 600;
     color: var(--text-bright);
     letter-spacing: -0.01em;
@@ -434,34 +429,20 @@ a.post:hover .post-title {
     text-decoration-color: var(--accent-bright);
 }
 
-.post-preview {
-    margin-top: 10px;
-    font-size: 1rem;
-    line-height: 1.65;
+.post-summary {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    line-height: 1.55;
     color: var(--text-mid);
     text-wrap: pretty;
 }
 
 .post-note {
-    margin-top: 8px;
-    font-size: 0.88rem;
+    margin-top: 6px;
+    font-size: 0.85rem;
     line-height: 1.5;
     font-style: italic;
     color: var(--text-dim);
-}
-
-.post-read {
-    display: inline-block;
-    margin-top: 14px;
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    color: var(--accent-bright);
-    letter-spacing: 0.03em;
-    transition: color 0.2s;
-}
-
-a.post:hover .post-read {
-    color: var(--text-bright);
 }
 
 /* Short version: date and title only */
@@ -791,15 +772,15 @@ a.post:hover .post-read {
     }
 
     .post-title {
-        font-size: 1.15rem;
+        font-size: 1.1rem;
     }
 
     .post-list.compact .post-title {
         font-size: 1rem;
     }
 
-    .post-preview {
-        font-size: 0.95rem;
+    .post-summary {
+        font-size: 0.9rem;
     }
 
     .essay h1 {
