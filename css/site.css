@@ -63,7 +63,8 @@ main {
 
 .topbar-links {
     display: flex;
-    gap: 22px;
+    flex-wrap: wrap;
+    gap: 8px 22px;
 }
 
 .topbar-links a {
@@ -445,6 +446,20 @@ a.post:hover .post-title {
     color: var(--text-dim);
 }
 
+/* "Read the design ↗" line on rows that leave the site */
+.post-go {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent-bright);
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+}
+
+a.post:hover .post-go {
+    color: var(--text-bright);
+}
+
 /* Short version: date and title only */
 .post-list.compact .post {
     padding: 16px 0;
@@ -604,15 +619,16 @@ a.post:hover .post-title {
     margin: 56px auto 0;
 }
 
-/* ── Contact page ── */
-.contact-intro {
+/* ── Intro line under a page title (contact, experiments) ── */
+.page-intro {
     margin-top: 10px;
-    max-width: 560px;
+    max-width: 600px;
     font-size: 1.05rem;
     line-height: 1.6;
     color: var(--text-mid);
 }
 
+/* ── Contact page ── */
 .contact-list {
     border-top: 1px solid var(--border);
 }
@@ -792,7 +808,7 @@ a.contact-row:hover .contact-value {
     }
 
     .topbar-links {
-        gap: 18px;
+        gap: 8px 18px;
     }
 
     .topbar-links a {
