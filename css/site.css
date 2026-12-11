@@ -604,6 +604,53 @@ a.post:hover .post-title {
     margin: 56px auto 0;
 }
 
+/* ── Contact page ── */
+.contact-intro {
+    margin-top: 10px;
+    max-width: 560px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-mid);
+}
+
+.contact-list {
+    border-top: 1px solid var(--border);
+}
+
+.contact-row {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact-label {
+    flex: 0 0 120px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+}
+
+.contact-value {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-bright);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s;
+    overflow-wrap: anywhere;
+}
+
+a.contact-row:hover .contact-value {
+    text-decoration-color: var(--accent-bright);
+}
+
 /* ── Credits page ── */
 .page-header {
     margin-bottom: 36px;
@@ -816,5 +863,23 @@ a.post:hover .post-title {
 
     .contact-divider {
         display: none;
+    }
+
+    .contact-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .contact-label {
+        flex-basis: auto;
+    }
+}
+
+/* Small phones: name on one line, links on the next */
+@media (max-width: 480px) {
+    .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
     }
 }
